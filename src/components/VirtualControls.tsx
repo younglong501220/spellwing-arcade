@@ -1,9 +1,9 @@
 import React, { useRef, useState, useCallback, useEffect } from 'react';
-import { GunbirdEngine } from '../game/GunbirdEngine';
+import { SpellwingEngine } from '../game/SpellwingEngine';
 import { Bomb, Flame, Play, Pause, Zap } from 'lucide-react';
 
 interface VirtualControlsProps {
-  engine: GunbirdEngine | null;
+  engine: SpellwingEngine | null;
   isAutoFire: boolean;
   onToggleAutoFire: () => void;
   onTogglePause: () => void;

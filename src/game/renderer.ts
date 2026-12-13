@@ -1,5 +1,5 @@
 /**
- * Procedural Canvas Vector/Pixel Renderer for Gunbird STG
+ * Procedural Canvas Vector/Pixel Renderer for Spellwing STG
  */
 
 import { CharacterDef, Enemy, Item, Particle, FloatingText, Bullet, EnemyBullet, PlayerState } from './types';
@@ -120,8 +120,8 @@ export class GameRenderer {
     // Dynamic bank tilt based on horizontal movement
     ctx.rotate(p.tilt * 0.12);
 
-    if (char.id === 'marion') {
-      // --- MARION (小魔女 瑪莉安) ---
+    if (char.id === 'mira') {
+      // --- MIRA (小魔女 米菈) ---
       // Flying broomstick
       ctx.fillStyle = '#92400e';
       ctx.fillRect(-22, 2, 44, 4);
@@ -176,8 +176,8 @@ export class GameRenderer {
       // Hat ribbon
       ctx.fillStyle = '#fb7185';
       ctx.fillRect(-12, -12, 24, 3);
-    } else if (char.id === 'valnus') {
-      // --- VALNUS (古代鋼鐵巨神 瓦納斯) ---
+    } else if (char.id === 'anvil') {
+      // --- ANVIL (古代鋼鐵巨神 鐵砧) ---
       // Exhaust Thrusters Flames
       ctx.fillStyle = '#f59e0b';
       ctx.beginPath();
@@ -206,8 +206,8 @@ export class GameRenderer {
       ctx.fillStyle = '#451a03';
       ctx.fillRect(-14, -24, 5, 10);
       ctx.fillRect(9, -24, 5, 10);
-    } else if (char.id === 'alucard') {
-      // --- ALUCARD (吸血鬼 阿魯卡特) ---
+    } else if (char.id === 'nyx') {
+      // --- NYX (吸血鬼 夜曜) ---
       // Flowing Dark Cape
       ctx.fillStyle = '#3b0764';
       ctx.beginPath();
@@ -232,7 +232,7 @@ export class GameRenderer {
       ctx.arc(0, -14, 7, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      // --- YUAN NANG (修行仙人 雲南) ---
+      // --- YUNHE (修行仙人 雲鶴) ---
       // Green Aerial Robe
       ctx.fillStyle = '#065f46';
       ctx.beginPath();
@@ -301,7 +301,7 @@ export class GameRenderer {
       ctx.restore();
     }
 
-    // Precise Psikyo Core Hitbox Indicator (Red center with white border)
+    // Precise arcade Core Hitbox Indicator (Red center with white border)
     ctx.fillStyle = '#ef4444';
     ctx.beginPath();
     ctx.arc(0, 0, p.hitRadius, 0, Math.PI * 2);
@@ -484,7 +484,7 @@ export class GameRenderer {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(b.x - 3, b.y - 25, 6, 45);
       } else if (b.type === 'fist') {
-        // Valnus Giant Rocket Fist
+        // Anvil Giant Rocket Fist
         ctx.translate(b.x, b.y);
         ctx.fillStyle = '#f97316';
         ctx.fillRect(-10, -14, 20, 28);
@@ -496,7 +496,7 @@ export class GameRenderer {
         ctx.fillStyle = '#ef4444';
         ctx.fillRect(-6, 14, 12, 10);
       } else if (b.type === 'scythe') {
-        // Alucard Blood Scythe
+        // Nyx Blood Scythe
         ctx.translate(b.x, b.y);
         ctx.rotate((b.angle || 0) + Date.now() * 0.015);
         ctx.beginPath();
@@ -527,7 +527,7 @@ export class GameRenderer {
       ctx.restore();
     });
 
-    // 2. Enemy Bullets (Authentic Psikyo bright teardrops & orbs)
+    // 2. Enemy Bullets (Authentic arcade bright teardrops & orbs)
     enemyBullets.forEach(eb => {
       if (!eb || typeof eb.x !== 'number' || typeof eb.y !== 'number') return;
       ctx.save();
@@ -596,7 +596,7 @@ export class GameRenderer {
         ctx.textBaseline = 'middle';
         ctx.fillText('B', 0, 1);
       } else if (it.type === 'COIN') {
-        // Flashing Psikyo Secret Gold Coin
+        // Flashing arcade Secret Gold Coin
         const isFlashing = Math.floor(it.sparkleTimer / 6) % 2 === 0;
         ctx.fillStyle = isFlashing ? '#fef08a' : '#eab308';
         ctx.beginPath();

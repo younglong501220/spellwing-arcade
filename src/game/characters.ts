@@ -2,9 +2,9 @@ import { CharacterDef } from './types';
 
 export const CHARACTERS: CharacterDef[] = [
   {
-    id: 'marion',
-    name: '小魔女 瑪莉安',
-    englishName: 'Marion',
+    id: 'mira',
+    name: '小魔女 米菈',
+    englishName: 'Mira',
     title: '飛天掃把與星光使魔',
     speed: 5.4,
     shotPower: 4,
@@ -16,9 +16,9 @@ export const CHARACTERS: CharacterDef[] = [
     bombSkillName: '糖果風暴結界 (Candy Star Storm)'
   },
   {
-    id: 'valnus',
-    name: '鋼鐵巨神 瓦納斯',
-    englishName: 'Valnus',
+    id: 'anvil',
+    name: '鋼鐵巨神 鐵砧',
+    englishName: 'Anvil',
     title: '古代蒸氣魔導兵器',
     speed: 4.2,
     shotPower: 5,
@@ -30,9 +30,9 @@ export const CHARACTERS: CharacterDef[] = [
     bombSkillName: '蒸氣熱核爆破 (Steam Supernova)'
   },
   {
-    id: 'alucard',
-    name: '吸血鬼 阿魯卡特',
-    englishName: 'Alucard',
+    id: 'nyx',
+    name: '吸血鬼 夜曜',
+    englishName: 'Nyx',
     title: '夜之眷屬與血之鐮刀',
     speed: 4.8,
     shotPower: 4,
@@ -45,8 +45,8 @@ export const CHARACTERS: CharacterDef[] = [
   },
   {
     id: 'yuannang',
-    name: '修行仙人 雲南',
-    englishName: 'Yuan Nang',
+    name: '修行仙人 雲鶴',
+    englishName: 'Yunhe',
     title: '降妖伏魔之空行者',
     speed: 4.5,
     shotPower: 5,

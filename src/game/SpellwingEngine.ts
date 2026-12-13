@@ -22,7 +22,7 @@ export interface EngineCallbacks {
   onStageChange: (stage: number) => void;
 }
 
-export class GunbirdEngine {
+export class SpellwingEngine {
   public canvas: HTMLCanvasElement;
   public ctx: CanvasRenderingContext2D;
 
@@ -91,7 +91,7 @@ export class GunbirdEngine {
 
   private loadHighScores() {
     try {
-      const stored = localStorage.getItem('gunbird_highscores');
+      const stored = (localStorage.getItem('spellwing_highscores') ?? localStorage.getItem('gunbird_highscores'));
       if (stored) {
         this.highScoresList = JSON.parse(stored);
         if (this.highScoresList.length > 0) {
@@ -99,11 +99,11 @@ export class GunbirdEngine {
         }
       } else {
         this.highScoresList = [
-          { rank: 1, charName: 'Marion', score: 25000, date: '2026/10/01', stage: 2 },
-          { rank: 2, charName: 'Valnus', score: 18500, date: '2026/09/28', stage: 1 },
-          { rank: 3, charName: 'Alucard', score: 12000, date: '2026/09/20', stage: 1 },
-          { rank: 4, charName: 'Yuan Nang', score: 9800, date: '2026/09/15', stage: 1 },
-          { rank: 5, charName: 'Marion', score: 5000, date: '2026/09/10', stage: 1 }
+          { rank: 1, charName: 'Mira', score: 25000, date: '2026/10/01', stage: 2 },
+          { rank: 2, charName: 'Anvil', score: 18500, date: '2026/09/28', stage: 1 },
+          { rank: 3, charName: 'Nyx', score: 12000, date: '2026/09/20', stage: 1 },
+          { rank: 4, charName: 'Yunhe', score: 9800, date: '2026/09/15', stage: 1 },
+          { rank: 5, charName: 'Mira', score: 5000, date: '2026/09/10', stage: 1 }
         ];
         this.highScore = 25000;
         this.saveHighScores();
@@ -116,7 +116,7 @@ export class GunbirdEngine {
 
   private saveHighScores() {
     try {
-      localStorage.setItem('gunbird_highscores', JSON.stringify(this.highScoresList));
+      localStorage.setItem('spellwing_highscores', JSON.stringify(this.highScoresList));
     } catch {
       // Storage unavailable
     }
@@ -173,10 +173,10 @@ export class GunbirdEngine {
       } else if (this.state === 'SELECT') {
         if (['ArrowLeft', 'KeyA'].includes(e.code)) {
           this.selectedCharIdx = (this.selectedCharIdx - 1 + CHARACTERS.length) % CHARACTERS.length;
-          soundEngine.playLaser('marion');
+          soundEngine.playLaser('mira');
         } else if (['ArrowRight', 'KeyD'].includes(e.code)) {
           this.selectedCharIdx = (this.selectedCharIdx + 1) % CHARACTERS.length;
-          soundEngine.playLaser('marion');
+          soundEngine.playLaser('mira');
         } else if (['KeyJ', 'KeyZ', 'Space', 'Enter'].includes(e.code)) {
           this.startNewGame();
         }
@@ -284,7 +284,7 @@ export class GunbirdEngine {
       maxCharge: 45,
       isCharging: 0,
       shootCooldown: 0,
-      hitRadius: 4, // Precise Psikyo hitbox
+      hitRadius: 4, // Precise arcade hitbox
       tilt: 0
     };
 
@@ -317,8 +317,8 @@ export class GunbirdEngine {
     this.shakeTimer = 10;
     this.addFloatingText(this.player.x, this.player.y - 45, char.chargeSkillName, '#facc15');
 
-    if (char.id === 'marion') {
-      // Marion: 3 piercing starlight orbital beams
+    if (char.id === 'mira') {
+      // Mira: 3 piercing starlight orbital beams
       for (let i = -1; i <= 1; i++) {
         this.bullets.push({
           id: this.nextEntityId++,
@@ -333,8 +333,8 @@ export class GunbirdEngine {
           piercing: true
         });
       }
-    } else if (char.id === 'valnus') {
-      // Valnus: Giant twin rocket fists
+    } else if (char.id === 'anvil') {
+      // Anvil: Giant twin rocket fists
       for (let i = -1; i <= 1; i += 2) {
         this.bullets.push({
           id: this.nextEntityId++,
@@ -349,8 +349,8 @@ export class GunbirdEngine {
           piercing: false
         });
       }
-    } else if (char.id === 'alucard') {
-      // Alucard: 5 blood scythes fan out
+    } else if (char.id === 'nyx') {
+      // Nyx: 5 blood scythes fan out
       for (let i = -2; i <= 2; i++) {
         this.bullets.push({
           id: this.nextEntityId++,
@@ -366,7 +366,7 @@ export class GunbirdEngine {
         });
       }
     } else {
-      // Yuan Nang: Golden Ascending Dragon energy waves
+      // Yunhe: Golden Ascending Dragon energy waves
       for (let i = -1; i <= 1; i++) {
         this.bullets.push({
           id: this.nextEntityId++,
@@ -542,8 +542,8 @@ export class GunbirdEngine {
 
     const pow = p.power;
 
-    if (char.id === 'marion') {
-      // Marion: Twin starlight shot + spreading magic stars + homing satellites
+    if (char.id === 'mira') {
+      // Mira: Twin starlight shot + spreading magic stars + homing satellites
       this.bullets.push({
         id: this.nextEntityId++,
         x: p.x - 7,
@@ -578,8 +578,8 @@ export class GunbirdEngine {
         this.bullets.push({ id: this.nextEntityId++, x: p.x - 28, y: p.y + 6, vx: -1.5, vy: -13, damage: 6, radius: 6, color: '#facc15', type: 'homing' });
         this.bullets.push({ id: this.nextEntityId++, x: p.x + 28, y: p.y + 6, vx: 1.5, vy: -13, damage: 6, radius: 6, color: '#facc15', type: 'homing' });
       }
-    } else if (char.id === 'valnus') {
-      // Valnus: Heavy brass vulcan cannon
+    } else if (char.id === 'anvil') {
+      // Anvil: Heavy brass vulcan cannon
       this.bullets.push({
         id: this.nextEntityId++,
         x: p.x,
@@ -603,8 +603,8 @@ export class GunbirdEngine {
         // Heavy super-shell
         this.bullets.push({ id: this.nextEntityId++, x: p.x, y: p.y - 22, vx: 0, vy: -16, damage: 12, radius: 10, color: '#ef4444' });
       }
-    } else if (char.id === 'alucard') {
-      // Alucard: Crimson sonic scythes
+    } else if (char.id === 'nyx') {
+      // Nyx: Crimson sonic scythes
       this.bullets.push({ id: this.nextEntityId++, x: p.x - 6, y: p.y - 12, vx: -0.6, vy: -13, damage: 6, radius: 6, color: '#a855f7', type: 'scythe' });
       this.bullets.push({ id: this.nextEntityId++, x: p.x + 6, y: p.y - 12, vx: 0.6, vy: -13, damage: 6, radius: 6, color: '#a855f7', type: 'scythe' });
 
@@ -620,7 +620,7 @@ export class GunbirdEngine {
         this.bullets.push({ id: this.nextEntityId++, x: p.x, y: p.y - 20, vx: 0, vy: -15, damage: 10, radius: 8, color: '#dc2626', type: 'scythe' });
       }
     } else {
-      // Yuan Nang: Jade dragon Chi spheres
+      // Yunhe: Jade dragon Chi spheres
       this.bullets.push({ id: this.nextEntityId++, x: p.x, y: p.y - 14, vx: 0, vy: -14, damage: 7, radius: 7, color: '#10b981' });
 
       if (pow >= 2) {
@@ -778,7 +778,7 @@ export class GunbirdEngine {
       eb.x += eb.vx;
       eb.y += eb.vy;
 
-      // Hit player check (Strict Psikyo 4px core hitbox)
+      // Hit player check (Strict arcade 4px core hitbox)
       if (this.player && this.player.invulnerableTime <= 0) {
         const dist = Math.hypot(eb.x - this.player.x, eb.y - this.player.y);
         if (dist < this.player.hitRadius + eb.radius * 0.7) {
@@ -883,7 +883,7 @@ export class GunbirdEngine {
     const speedMult = this.difficulty === 'EASY' ? 0.8 : this.difficulty === 'HARD' ? 1.25 : 1.0;
 
     if (e.type === 'scout_biplane') {
-      // Psikyo signature fast sniper bullet aimed directly at player
+      // arcade signature fast sniper bullet aimed directly at player
       this.enemyBullets.push({
         id: this.nextEntityId++,
         x: e.x,
@@ -950,7 +950,7 @@ export class GunbirdEngine {
       });
     }
 
-    // 2. High-speed Psikyo sniper needles from arm pods
+    // 2. High-speed arcade sniper needles from arm pods
     for (let i = -1; i <= 1; i += 2) {
       this.enemyBullets.push({
         id: this.nextEntityId++,
@@ -1006,7 +1006,7 @@ export class GunbirdEngine {
             this.player.bombs = Math.min(5, this.player.bombs + 1);
             this.addFloatingText(it.x, it.y, 'BOMB +1', '#0284c7');
           } else if (it.type === 'COIN') {
-            // Secret Psikyo Coin Sparkle Timing!
+            // Secret arcade Coin Sparkle Timing!
             const isFlashing = Math.floor(it.sparkleTimer / 6) % 2 === 0;
             const coinScore = isFlashing ? 2000 : 500;
             soundEngine.playCoin(isFlashing ? 2 : 1);
@@ -1427,16 +1427,16 @@ export class GunbirdEngine {
     ctx.shadowBlur = 18;
     ctx.fillStyle = '#fde047';
     ctx.font = '900 48px "Impact", sans-serif';
-    ctx.fillText('GUNBIRD', this.WIDTH / 2, 170);
+    ctx.fillText('SPELLWING', this.WIDTH / 2, 170);
 
     ctx.shadowBlur = 0;
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 20px "Microsoft JhengHei", "Rajdhani", sans-serif';
-    ctx.fillText('武裝飛鳥：天空魔導大冒險', this.WIDTH / 2, 215);
+    ctx.fillText('魔導飛翼：天空魔導大冒險', this.WIDTH / 2, 215);
 
     ctx.fillStyle = '#93c5fd';
     ctx.font = '13px monospace';
-    ctx.fillText('彩京 PSIKYO 街機黃金射擊時代致敬', this.WIDTH / 2, 255);
+    ctx.fillText('原創街機奇幻射擊', this.WIDTH / 2, 255);
 
     // Character preview sprites in title
     CHARACTERS.forEach((c, idx) => {

@@ -1,5 +1,5 @@
 /**
- * GUNBIRD (武裝飛鳥) - Psikyo Style Arcade STG
+ * SPELLWING (魔導飛翼) - Arcade STG
  */
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -17,7 +17,7 @@ import {
   Gamepad2
 } from 'lucide-react';
 
-import { GunbirdEngine } from './game/GunbirdEngine';
+import { SpellwingEngine } from './game/SpellwingEngine';
 import { GameState, Difficulty, HighScoreEntry } from './game/types';
 import { CHARACTERS } from './game/characters';
 import { soundEngine } from './game/audio';
@@ -29,7 +29,7 @@ import { PauseMenu } from './components/PauseMenu';
 
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const engineRef = useRef<GunbirdEngine | null>(null);
+  const engineRef = useRef<SpellwingEngine | null>(null);
 
   // Game UI States
   const [gameState, setGameState] = useState<GameState>('TITLE');
@@ -73,7 +73,7 @@ export default function App() {
     setIsTouchDevice(hasTouch);
 
     if (canvasRef.current && !engineRef.current) {
-      const engine = new GunbirdEngine(canvasRef.current, {
+      const engine = new SpellwingEngine(canvasRef.current, {
         onStateChange: (state) => setGameState(state),
         onScoreChange: (s, hs) => {
           setScore(s);
@@ -159,10 +159,10 @@ export default function App() {
           </div>
           <div>
             <span className="text-lg font-black tracking-wider text-white font-display uppercase">
-              GUNBIRD
+              SPELLWING
             </span>
             <span className="hidden sm:inline-block text-xs text-amber-400 font-semibold ml-2">
-              武裝飛鳥 · 彩京街機射擊
+              魔導飛翼 · 街機奇幻射擊
             </span>
           </div>
         </div>
@@ -238,7 +238,7 @@ export default function App() {
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
                 <span className="text-[11px] font-mono font-bold text-amber-300 tracking-wider">
-                  PSIKYO COIN-OP SYSTEM
+                  SPELLWING COIN-OP SYSTEM
                 </span>
               </div>
               <div className="text-[11px] font-mono font-bold text-slate-300 tracking-widest">
@@ -333,7 +333,7 @@ export default function App() {
 
       {/* Footer */}
       <footer className="w-full max-w-5xl px-4 py-3 border-t border-slate-900 text-center text-xs text-slate-500">
-        GUNBIRD 武裝飛鳥 · 經典彩京（Psikyo）日系奇幻蒸氣龐克街機 STG 致敬
+        SPELLWING 魔導飛翼 · 日系奇幻蒸氣龐克街機 STG
       </footer>
 
       {/* Modals */}

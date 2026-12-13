@@ -27,9 +27,9 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ isOpen, onClose 
           </div>
           <div>
             <h2 className="text-xl font-bold tracking-wide text-indigo-400 font-display">
-              PILOT MANUAL · 操作指南與彩京系統
+              PILOT MANUAL · 操作指南與街機系統
             </h2>
-            <p className="text-xs text-slate-400">武裝飛鳥（Gunbird）街機精隨攻略</p>
+            <p className="text-xs text-slate-400">魔導飛翼街機精隨攻略</p>
           </div>
         </div>
 
@@ -58,10 +58,10 @@ export const HowToPlayModal: React.FC<HowToPlayModalProps> = ({ isOpen, onClose 
           </div>
         </div>
 
-        {/* Section 2: Psikyo Signature Mechanics */}
+        {/* Section 2: arcade Signature Mechanics */}
         <div className="mb-6">
           <h3 className="text-sm font-bold text-sky-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <Crosshair className="w-4 h-4" /> 彩京街機黃金機制
+            <Crosshair className="w-4 h-4" /> 街機黃金機制
           </h3>
           <div className="space-y-2 text-xs text-slate-300">
             <div className="p-3 bg-slate-950/60 rounded-lg border border-slate-800">

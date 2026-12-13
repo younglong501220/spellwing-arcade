@@ -1,5 +1,5 @@
 /**
- * Procedural Web Audio Synthesizer for Gunbird STG
+ * Procedural Web Audio Synthesizer for Spellwing STG
  * Generates all 80s/90s FM-style arcade music and sound effects on the fly!
  */
 
@@ -303,21 +303,21 @@ export class AudioManager {
 
   // --- Sound Effects (SFX) ---
 
-  public playLaser(charId = 'marion') {
+  public playLaser(charId = 'mira') {
     this.init();
     if (!this.ctx || !this.sfxGain || this.isMuted) return;
 
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
 
-    if (charId === 'valnus') {
+    if (charId === 'anvil') {
       // Heavy steam shot
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(320, this.ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(90, this.ctx.currentTime + 0.1);
       gain.gain.setValueAtTime(0.25, this.ctx.currentTime);
       gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.1);
-    } else if (charId === 'alucard') {
+    } else if (charId === 'nyx') {
       // Swift bat scythe
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(680, this.ctx.currentTime);
@@ -332,7 +332,7 @@ export class AudioManager {
       gain.gain.setValueAtTime(0.22, this.ctx.currentTime);
       gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.1);
     } else {
-      // Marion starlight shot
+      // Mira starlight shot
       osc.type = 'square';
       osc.frequency.setValueAtTime(820, this.ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(240, this.ctx.currentTime + 0.09);
